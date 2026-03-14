@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Seletor de Tema</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function SeletorTema(){
+
+  const [tema, setTema] = React.useState("claro")
+
+  const estiloPagina = {
+    backgroundColor: tema === "claro" ? "white" : "#222",
+    color: tema === "claro" ? "black" : "white",
+    height: "100vh",
+    textAlign: "center",
+    paddingTop: "50px"
+  }
+
+  return(
+    <div style={estiloPagina}>
+
+      <h1>Seletor de Tema</h1>
+
+      <button
+        onClick={()=>setTema("claro")}
+        style={{
+          margin:"10px",
+          padding:"10px",
+          fontWeight: tema==="claro" ? "bold" : "normal",
+          backgroundColor: tema==="claro" ? "#ddd" : "white"
+        }}
+      >
+        Tema Claro
+      </button>
+
+      <button
+        onClick={()=>setTema("escuro")}
+        style={{
+          margin:"10px",
+          padding:"10px",
+          fontWeight: tema==="escuro" ? "bold" : "normal",
+          backgroundColor: tema==="escuro" ? "#555" : "white",
+          color: tema==="escuro" ? "white" : "black"
+        }}
+      >
+        Tema Escuro
+      </button>
+
+      <p>
+        Tema atual: <b>{tema}</b>
+      </p>
+
+    </div>
+  )
+}
+
+function App(){
+  return <SeletorTema/>
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>)
+
+</script>
+
+</body>
+</html>
